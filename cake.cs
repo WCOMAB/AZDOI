@@ -12,7 +12,8 @@ Setup(
         InstallTool("dotnet:https://pkgs.dev.azure.com/wcom-public/Public/_packaging/wcom/nuget/v3/index.json?package=wcom.staticsitegenerator.console&version=2026.12.11.2");
         var assertedVersions = context.GitVersion(new GitVersionSettings
             {
-                OutputType = GitVersionOutput.Json
+                OutputType = GitVersionOutput.Json,
+                MinToolVersion = 7
             });
 
         var branchName = assertedVersions.BranchName;
